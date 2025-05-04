@@ -126,7 +126,7 @@ localStorage.setItem("userId",result.user_id);
               </div>
               <div className="relative flex justify-center text-sm">
                 <span className="px-2 bg-gray-800/90 text-blue-400">
-                  Already have an account?
+                  Don't have an account?
                 </span>
               </div>
             </div>
