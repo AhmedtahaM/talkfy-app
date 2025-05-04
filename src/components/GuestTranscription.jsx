@@ -38,61 +38,61 @@ const GuestTranscription = () => {
       setStatus("Speech recognition is not supported in your browser. Please try Chrome or Edge.");
       return;
     }
-    try {
-      recognitionRef.current = new SpeechRecognition();
-      recognitionRef.current.continuous = true;
-      recognitionRef.current.interimResults = true;
-      recognitionRef.current.lang = selectedLanguage === "auto" ? undefined : selectedLanguage;
-      recognitionRef.current.onstart = () => {
-        setStatus(selectedLanguage === "auto" ? "Auto-detecting language..." : "Listening... Speak now");
-      };
-      recognitionRef.current.onresult = (event) => {
-        const transcript = Array.from(event.results)
-          .map(result => result[0])
-          .map(result => result.transcript)
-          .join('');
-        setTranscript(transcript);
-        setStatus("Processing speech...");
-      };
-      recognitionRef.current.onerror = (event) => {
-        console.error("Speech recognition error:", event.error);
-        if (event.error === 'not-allowed') {
-          setStatus("Error: Microphone access denied. Please allow microphone access and try again.");
-        } else {
-          setStatus(`Error: ${event.error}`);
+
+    // Create a new recognition instance
+    recognitionRef.current = new SpeechRecognition();
+    recognitionRef.current.continuous = true;
+    recognitionRef.current.interimResults = true;
+    recognitionRef.current.lang = selectedLanguage === "auto" ? undefined : selectedLanguage;
+
+    recognitionRef.current.onstart = () => {
+      setStatus(selectedLanguage === "auto" ? "Auto-detecting language..." : "Listening... Speak now");
+    };
+
+    recognitionRef.current.onresult = (event) => {
+      const transcript = Array.from(event.results)
+        .map(result => result[0])
+        .map(result => result.transcript)
+        .join('');
+      setTranscript(transcript);
+      setStatus("Processing speech...");
+    };
+
+    recognitionRef.current.onerror = (event) => {
+      console.error("Speech recognition error:", event.error);
+      if (event.error === 'not-allowed') {
+        setStatus("Error: Microphone access denied. Please allow microphone access and try again.");
+      } else {
+        setStatus(`Error: ${event.error}`);
+      }
+      setIsListening(false);
+    };
+
+    recognitionRef.current.onend = () => {
+      if (isListening) {
+        try {
+          recognitionRef.current.start();
+        } catch (error) {
+          console.error("Error restarting recognition:", error);
+          setIsListening(false);
+          setStatus("Error: Could not restart recognition. Please try again.");
         }
-        setIsListening(false);
-      };
-      recognitionRef.current.onend = () => {
-        if (isListening) {
-          if (recognitionRef.current && !recognitionRef.current.stopped) {
-            try {
-              recognitionRef.current.start();
-            } catch (error) {
-              console.error("Error restarting recognition:", error);
-              setIsListening(false);
-              setStatus("Error: Could not restart recognition. Please try again.");
-            }
-          }
-        } else {
-          setStatus("Ready to listen");
-        }
-      };
-    } catch (error) {
-      console.error("Error initializing speech recognition:", error);
-      setIsSupported(false);
-      setStatus("Error: Could not initialize speech recognition. Please try again later.");
-    }
+      } else {
+        setStatus("Ready to listen");
+      }
+    };
+
     return () => {
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
+          recognitionRef.current = null;
         } catch (error) {
           console.error("Error stopping recognition:", error);
         }
       }
     };
-  }, [selectedLanguage, isListening]);
+  }, [selectedLanguage]);
 
   const handleTranslation = async () => {
     if (transcript.trim() !== "") {
@@ -169,11 +169,8 @@ const GuestTranscription = () => {
 
     if (isListening) {
       try {
-        if (recognitionRef.current) {
-          recognitionRef.current.stopped = true;
-        }
-        recognitionRef.current.stop();
         setIsListening(false);
+        recognitionRef.current.stop();
         handleTranslation();
       } catch (error) {
         console.error("Error stopping recognition:", error);
@@ -184,11 +181,7 @@ const GuestTranscription = () => {
       setOutputText("");
       
       try {
-        if (recognitionRef.current) {
-          recognitionRef.current.stopped = false;
-        }
         recognitionRef.current.lang = selectedLanguage === "auto" ? undefined : selectedLanguage;
-        
         recognitionRef.current.start();
         setIsListening(true);
         setStatus(selectedLanguage === "auto" 
