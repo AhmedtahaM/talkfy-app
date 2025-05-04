@@ -82,16 +82,16 @@ const Transcription = () => {
     }
 
     // Create a new recognition instance
-    recognitionRef.current = new SpeechRecognition();
-    recognitionRef.current.continuous = true;
-    recognitionRef.current.interimResults = true;
-    recognitionRef.current.lang = selectedLanguage === "auto" ? undefined : selectedLanguage;
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = selectedLanguage === "auto" ? undefined : selectedLanguage;
 
-    recognitionRef.current.onstart = () => {
+    recognition.onstart = () => {
       setStatus(selectedLanguage === "auto" ? "Auto-detecting language..." : "Listening... Speak now");
     };
 
-    recognitionRef.current.onresult = (event) => {
+    recognition.onresult = (event) => {
       const transcript = Array.from(event.results)
         .map(result => result[0])
         .map(result => result.transcript)
@@ -101,7 +101,7 @@ const Transcription = () => {
       setStatus("Processing speech...");
     };
 
-    recognitionRef.current.onerror = (event) => {
+    recognition.onerror = (event) => {
       console.error("Speech recognition error:", event.error);
       if (event.error === 'not-allowed') {
         setStatus("Error: Microphone access denied. Please allow microphone access and try again.");
@@ -111,10 +111,10 @@ const Transcription = () => {
       setIsListening(false);
     };
 
-    recognitionRef.current.onend = () => {
+    recognition.onend = () => {
       if (isListening) {
         try {
-          recognitionRef.current.start();
+          recognition.start();
         } catch (error) {
           console.error("Error restarting recognition:", error);
           setIsListening(false);
@@ -124,6 +124,8 @@ const Transcription = () => {
         setStatus("Ready to listen");
       }
     };
+
+    recognitionRef.current = recognition;
 
     return () => {
       if (recognitionRef.current) {
