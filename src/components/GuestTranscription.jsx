@@ -65,12 +65,14 @@ const GuestTranscription = () => {
       };
       recognitionRef.current.onend = () => {
         if (isListening) {
-          try {
-            recognitionRef.current.start();
-          } catch (error) {
-            console.error("Error restarting recognition:", error);
-            setIsListening(false);
-            setStatus("Error: Could not restart recognition. Please try again.");
+          if (recognitionRef.current && !recognitionRef.current.stopped) {
+            try {
+              recognitionRef.current.start();
+            } catch (error) {
+              console.error("Error restarting recognition:", error);
+              setIsListening(false);
+              setStatus("Error: Could not restart recognition. Please try again.");
+            }
           }
         } else {
           setStatus("Ready to listen");
@@ -164,8 +166,12 @@ const GuestTranscription = () => {
       setStatus("Speech recognition is not supported in your browser.");
       return;
     }
+
     if (isListening) {
       try {
+        if (recognitionRef.current) {
+          recognitionRef.current.stopped = true;
+        }
         recognitionRef.current.stop();
         setIsListening(false);
         handleTranslation();
@@ -176,8 +182,13 @@ const GuestTranscription = () => {
     } else {
       setTranscript("");
       setOutputText("");
+      
       try {
+        if (recognitionRef.current) {
+          recognitionRef.current.stopped = false;
+        }
         recognitionRef.current.lang = selectedLanguage === "auto" ? undefined : selectedLanguage;
+        
         recognitionRef.current.start();
         setIsListening(true);
         setStatus(selectedLanguage === "auto" 

@@ -140,7 +140,7 @@ const Navbar = ({ isAuthenticated, onLogout }) => {
                   to="/GuestTranscription"
                   className="text-gray-300 hover:bg-gray-700 hover:text-blue-400 block px-3 py-2 rounded-md text-base font-medium"
                 >
-                  history
+                  Guest
                 </Link>
               <button 
                 onClick={() => {

@@ -113,12 +113,14 @@ const Transcription = () => {
 
       recognitionRef.current.onend = () => {
         if (isListening) {
-          try {
-            recognitionRef.current.start();
-          } catch (error) {
-            console.error("Error restarting recognition:", error);
-            setIsListening(false);
-            setStatus("Error: Could not restart recognition. Please try again.");
+          if (recognitionRef.current && !recognitionRef.current.stopped) {
+            try {
+              recognitionRef.current.start();
+            } catch (error) {
+              console.error("Error restarting recognition:", error);
+              setIsListening(false);
+              setStatus("Error: Could not restart recognition. Please try again.");
+            }
           }
         } else {
           setStatus("Ready to listen");
@@ -229,6 +231,9 @@ const Transcription = () => {
 
     if (isListening) {
       try {
+        if (recognitionRef.current) {
+          recognitionRef.current.stopped = true;
+        }
         recognitionRef.current.stop();
         setIsListening(false);
         handleTranslation();
@@ -242,6 +247,9 @@ const Transcription = () => {
       setOutputText("");
       
       try {
+        if (recognitionRef.current) {
+          recognitionRef.current.stopped = false;
+        }
         // Set language before starting
         recognitionRef.current.lang = selectedLanguage === "auto" ? undefined : selectedLanguage;
         
@@ -256,7 +264,7 @@ const Transcription = () => {
       }
     }
   };
-console.log(localStorage)
+
   const handleLanguageChange = (e) => {
     const newLanguage = e.target.value;
     setSelectedLanguage(newLanguage);
