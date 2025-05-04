@@ -8,20 +8,13 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-4">
             <h3 className="text-xl font-bold text-blue-400">Talkfy</h3>
-            <p className="text-gray-300">Your AI-powered language learning companion</p>
+            <p className="text-gray-300">Your AI-powered language Translating companion</p>
           </div>
           
           <div className="space-y-4">
             <h4 className="text-lg font-semibold text-blue-400">Quick Links</h4>
             <ul className="space-y-2">
-              <li>
-              <Link  
-                  to="history"
-                  className="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                >
-                  history
-                </Link>
-              </li>
+              
               <li>
                 <Link  
                   to="/about"
