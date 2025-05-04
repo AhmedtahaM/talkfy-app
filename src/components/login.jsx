@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import Register from './../pages/registration/registration';
+import { Link } from 'react-router-dom';
 
 export default function LoginPage({ onLogin }) {
   const [formData, setFormData] = useState({
@@ -115,6 +117,9 @@ localStorage.setItem("userId",result.user_id);
                 {loading ? 'Signing in...' : 'Sign in'}
               </button>
             </div>
+            <span>
+              <Link to="/register">Register</Link>
+            </span>
           </form>
 
           {error && (
