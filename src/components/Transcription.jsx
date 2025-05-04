@@ -263,10 +263,10 @@ console.log(localStorage)
     
     if (isListening) {
       try {
-        // Stop current recognition
+        
         recognitionRef.current.stop();
         
-        // Update language
+        
         recognitionRef.current.lang = newLanguage === "auto" ? undefined : newLanguage;
         
         // Clear previous transcript
