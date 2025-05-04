@@ -117,9 +117,7 @@ localStorage.setItem("userId",result.user_id);
                 {loading ? 'Signing in...' : 'Sign in'}
               </button>
             </div>
-            <span>
-              <Link to="/register">Register</Link>
-            </span>
+            
           </form>
 
           {error && (
