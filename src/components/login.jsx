@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { API_URL } from "../config";
 import { useNavigate } from 'react-router-dom';
 
 
@@ -43,7 +44,7 @@ export default function LoginPage({ onLogin }) {
     };
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/login", requestOptions);
+      const response = await fetch(`${API_URL}/api/auth/login`, requestOptions);
       const result = await response.json();
       
       if (response.ok) {

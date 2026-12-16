@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { GOOGLE_API_KEY } from "../config";
 
 const GuestTranscription = () => {
   const [transcript, setTranscript] = useState("");
@@ -122,7 +123,7 @@ const GuestTranscription = () => {
         };
         try {
           const response = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyA6MZjAr2KHDAhuAisXgWyiT72Bzd-0vUI",
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GOOGLE_API_KEY}`,
             geminiRequestOptions
           );
           if (response.status === 429) {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_URL } from "../../config";
 
 const UserTexts = () => {
   const [texts, setTexts] = useState([]);
@@ -8,7 +9,7 @@ const UserTexts = () => {
   useEffect(() => {
     const fetchTexts = async () => {
       try {
-        const response = await fetch(`http://localhost:3000/api/texts/user/${userId}`, {
+        const response = await fetch(`${API_URL}/api/texts/user/${userId}`, {
           method: "GET",
           redirect: "follow"
         });

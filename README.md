@@ -1,12 +1,49 @@
-# React + Vite
+# Talkfy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Talkfy is a web app for speech-to-text. You speak, the app writes down what you say in the language you pick, and it can translate the text into another language. Signed-in users can save their texts and see them again on the History page. A guest page lets anyone try the transcription without signing in.
 
-Currently, two official plugins are available:
+## Pages
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `/login` and `/Register`: sign in and create an account.
+- `/` : the transcription page (signed-in users).
+- `/history` : your saved texts.
+- `/guest-transcription` : transcription without an account.
+- `/about`, `/features`: short info pages.
 
-## Expanding the ESLint configuration
+## What you need
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Node.js 18 or newer and npm.
+- A running Talkfy backend that provides the login, register, save-text and history routes.
+- A Google Generative Language API key (for translation).
+- A browser with speech recognition support (Chrome or Edge work best).
+
+## Environment variables
+
+Copy `.env.example` to `.env` and fill in the values:
+
+| Name | What it is |
+| --- | --- |
+| `VITE_API_URL` | Address of the Talkfy backend. Use `http://localhost:3000` for local development. |
+| `VITE_GOOGLE_API_KEY` | Your Google API key for translation. |
+
+The `.env` file is ignored by git, so your keys stay on your machine.
+
+## Run it locally
+
+```bash
+npm ci
+cp .env.example .env    # then edit .env and fill in your values
+npm run dev
+```
+
+Then open the address Vite prints (usually http://localhost:5173).
+
+## Build for production
+
+```bash
+npm ci
+npm run build           # output goes to dist/
+npm run preview         # optional: check the built app locally
+```
+
+When you deploy, set `VITE_API_URL` and `VITE_GOOGLE_API_KEY` in your hosting settings before the build runs, because Vite puts these values into the built files.

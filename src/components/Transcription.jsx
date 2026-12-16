@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { API_URL, GOOGLE_API_KEY } from "../config";
 
 const Transcription = () => {
   const [transcript, setTranscript] = useState("");
@@ -55,7 +56,7 @@ const Transcription = () => {
       redirect: "follow"
     };
 
-    fetch("http://localhost:3000/api/texts/save", requestOptions)
+    fetch(`${API_URL}/api/texts/save`, requestOptions)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
@@ -170,7 +171,7 @@ const Transcription = () => {
 
         try {
           const response = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyA6MZjAr2KHDAhuAisXgWyiT72Bzd-0vUI",
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GOOGLE_API_KEY}`,
             geminiRequestOptions
           );
 
