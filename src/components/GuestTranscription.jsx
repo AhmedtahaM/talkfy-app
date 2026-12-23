@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import { GOOGLE_API_KEY } from "../config";
 
 const GuestTranscription = () => {
   const [transcript, setTranscript] = useState("");
@@ -102,30 +101,24 @@ const GuestTranscription = () => {
       setStatus("Translating...");
       const targetLanguage = languages.find(lang => lang.code === outputLanguage)?.name || "English";
       const makeTranslationRequest = async () => {
-        const geminiHeaders = new Headers();
-        geminiHeaders.append("Content-Type", "application/json");
-        const geminiRaw = JSON.stringify({
-          contents: [
-            {
-              parts: [
-                {
-                  text: `Translate the following text to ${targetLanguage}. Only return the translated text, nothing else: ${transcript}`,
-                },
-              ],
-            },
-          ],
+        const requestHeaders = new Headers();
+        requestHeaders.append("Content-Type", "application/json");
+
+        const requestBody = JSON.stringify({
+          text: transcript,
+          targetLanguage: targetLanguage,
         });
-        const geminiRequestOptions = {
+
+        const requestOptions = {
           method: "POST",
-          headers: geminiHeaders,
-          body: geminiRaw,
+          headers: requestHeaders,
+          body: requestBody,
           redirect: "follow",
         };
+
         try {
-          const response = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GOOGLE_API_KEY}`,
-            geminiRequestOptions
-          );
+          const response = await fetch("/api/translate", requestOptions);
+
           if (response.status === 429) {
             if (retryCount < maxRetries) {
               setIsRateLimited(true);
@@ -137,12 +130,16 @@ const GuestTranscription = () => {
               throw new Error("Too many requests. Please try again later.");
             }
           }
+
           if (!response.ok) {
-            throw new Error(`Translation failed: ${response.status}`);
+            const failure = await response.json().catch(() => null);
+            throw new Error((failure && failure.error) || `Translation failed: ${response.status}`);
           }
+
           const result = await response.json();
-          if (result.candidates && result.candidates.length > 0) {
-            const translatedText = result.candidates[0].content.parts[0].text.trim();
+
+          if (result.translation) {
+            const translatedText = result.translation.trim();
             setOutputText(translatedText);
             setStatus("Translation complete");
             setIsRateLimited(false);

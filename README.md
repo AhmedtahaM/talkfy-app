@@ -24,9 +24,15 @@ Copy `.env.example` to `.env` and fill in the values:
 | Name | What it is |
 | --- | --- |
 | `VITE_API_URL` | Address of the Talkfy backend. Use `http://localhost:3000` for local development. |
-| `VITE_GOOGLE_API_KEY` | Your Google API key for translation. |
+| `GEMINI_API_KEY` | Your Google Generative Language API key for translation. Server-side only: `api/translate.js` reads it, and it must never get a `VITE_` prefix. In production it lives in the Vercel project's environment variables. |
 
 The `.env` file is ignored by git, so your keys stay on your machine.
+
+Translation does not run in the browser. The two transcription pages post to
+`/api/translate`, a serverless function that holds `GEMINI_API_KEY` on the server
+and calls the Gemini API for you, so the key is never part of the public bundle.
+Locally, run the app through the Vercel CLI (`vercel dev`) if you want that
+function to work; `npm run dev` alone serves the front end without it.
 
 ## Run it locally
 
