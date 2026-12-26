@@ -52,4 +52,4 @@ npm run build           # output goes to dist/
 npm run preview         # optional: check the built app locally
 ```
 
-When you deploy, set `VITE_API_URL` and `VITE_GOOGLE_API_KEY` in your hosting settings before the build runs, because Vite puts these values into the built files.
+When you deploy, set `VITE_API_URL` in your hosting settings before the build runs, because Vite puts that value into the built files. Set `GEMINI_API_KEY` there too, but as a server-side variable with no `VITE_` prefix, so it stays out of the browser bundle.
