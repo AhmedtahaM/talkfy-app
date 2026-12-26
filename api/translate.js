@@ -4,7 +4,7 @@
 // project variable GEMINI_API_KEY, which has no VITE_ prefix and therefore is
 // never inlined into the browser bundle. The browser posts here, and this
 // function talks to Google.
-const MODEL = "gemini-helium";
+const MODEL = "gemini-3.5-flash-lite";
 const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const MAX_TEXT_LENGTH = 2000;
 
